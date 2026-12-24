@@ -4,7 +4,9 @@
         "vehicle_does_not_exist": "Ökutæki er ekki til",
         "not_enough_money": "Þú átt ekki nóg af peningum",
         "finish_payments": "Þú verður að klára að borga af þessu ökutæki, áður en þú getur selt það..",
-        "no_space_on_lot": "Það er ekki pláss fyrir bílinn þinn á lóðinni!"
+        "no_space_on_lot": "Það er ekki pláss fyrir bílinn þinn á lóðinni!",
+        "invalid_price": "Sláðu inn gilt verð",
+        "sale_failed": "Ekki tókst að ljúka sölunni"
     },
     "success": {
         "sold_car_for_price": "Þú hefur selt bílinn þinn fyrir ISK%s",

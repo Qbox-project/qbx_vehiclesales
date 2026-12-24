@@ -4,7 +4,9 @@
         "vehicle_does_not_exist": "Veículo não existe",
         "not_enough_money": "Não tens dinheiro suficiente",
         "finish_payments": "Tens que terminar de pagar este veículo antes de o conseguires vender...",
-        "no_space_on_lot": "Não existem lugares livres neste parque para o teu veículo!"
+        "no_space_on_lot": "Não existem lugares livres neste parque para o teu veículo!",
+        "invalid_price": "Introduz um preço válido",
+        "sale_failed": "Não foi possível concluir a venda"
     },
     "success": {
         "sold_car_for_price": "Vendeste a tua viatura por $%s",

@@ -6,7 +6,9 @@
         "finish_payments": "Musisz zakończyć spłatę za ten pojazd, zanim będziesz mógł/mogła go sprzedać.",
         "no_space_on_lot": "Nie ma miejsca na twoje auto na parkingu!",
         "not_in_veh": "Nie jesteś w pojeździe!",
-        "not_for_sale": "Ten pojazd nie jest na sprzedaż!"
+        "not_for_sale": "Ten pojazd nie jest na sprzedaż!",
+        "invalid_price": "Podaj prawidłową cenę",
+        "sale_failed": "Nie udało się sfinalizować sprzedaży"
     },
     "menu": {
         "view_contract": "Zobacz umowę",

@@ -105,15 +105,13 @@ local function openBuyContract(sellerData, vehicleData)
     })
 end
 
-local function sellVehicleWait(price)
+RegisterNetEvent('qbx_vehiclesales:client:vehicleListed', function(price)
     DoScreenFadeOut(250)
-    Wait(250)
-    DeleteVehicle(cache.vehicle)
-    Wait(1500)
+    Wait(1750)
     DoScreenFadeIn(250)
     exports.qbx_core:Notify((locale('success.car_up_for_sale'):format(price)), 'success')
     PlaySound(-1, 'SELECT', 'HUD_FRONTEND_DEFAULT_SOUNDSET', false, 0, true)
-end
+end)
 
 local function sellData(data, model)
     local dataReturning = lib.callback.await('qb-vehiclesales:server:CheckModelName', false, model)
@@ -124,7 +122,6 @@ local function sellData(data, model)
     vehicleData.mods = lib.getVehicleProperties(vehicleData.ent)
     vehicleData.desc = data.desc
     TriggerServerEvent('qb-occasions:server:sellVehicle', data.price, vehicleData)
-    sellVehicleWait(data.price)
 end
 
 local function createZones()

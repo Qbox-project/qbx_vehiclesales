@@ -6,7 +6,9 @@
         "finish_payments": "Você deve terminar de pagar este veículo antes de vendê-lo..",
         "no_space_on_lot": "Não há espaço para o seu carro no lote!",
         "not_in_veh": "Você não está em um veículo!",
-        "not_for_sale": "Este veículo NÃO está à venda!"
+        "not_for_sale": "Este veículo NÃO está à venda!",
+        "invalid_price": "Insira um preço válido",
+        "sale_failed": "Não foi possível concluir a venda"
     },
     "menu": {
         "view_contract": "Ver Contrato",
