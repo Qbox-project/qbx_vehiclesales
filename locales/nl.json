@@ -6,7 +6,9 @@
         "finish_payments": "Je moet dit voertuig afbetalen voordat je het kunt verkopen..",
         "no_space_on_lot": "Er is geen ruimte voor je voertuig op de kavel!",
         "not_in_veh": "Je zit niet in een voertuig!",
-        "not_for_sale": "Dit voertuig is NIET te koop!"
+        "not_for_sale": "Dit voertuig is NIET te koop!",
+        "invalid_price": "Voer een geldige prijs in",
+        "sale_failed": "De verkoop kon niet worden voltooid"
     },
     "menu": {
         "view_contract": "Contract bekijken",

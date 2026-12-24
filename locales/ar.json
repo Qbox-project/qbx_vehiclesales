@@ -4,7 +4,9 @@
         "vehicle_does_not_exist": "السيارة غير موجودة",
         "not_enough_money": "ليس لديك ما يكفي من المال",
         "finish_payments": "يجب عليك إنهاء سداد هذه السيارة قبل بيعها",
-        "no_space_on_lot": "لا توجد مساحة لسيارتك"
+        "no_space_on_lot": "لا توجد مساحة لسيارتك",
+        "invalid_price": "أدخل سعرًا صالحًا",
+        "sale_failed": "تعذر إتمام عملية البيع"
     },
     "success": {
         "sold_car_for_price": "$%s لقد قمت ببيع سيارتك مقابل",

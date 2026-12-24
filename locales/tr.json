@@ -6,7 +6,9 @@
     "finish_payments": "Bu aracı satmadan önce borçlarını ödemelisin.",
     "no_space_on_lot": "Otoparkta araban için yer yok!",
     "not_in_veh": "Araçta değilsin!",
-    "not_for_sale": "Bu araç satışa sunulmamış!"
+    "not_for_sale": "Bu araç satışa sunulmamış!",
+    "invalid_price": "Geçerli bir fiyat gir.",
+    "sale_failed": "Satış tamamlanamadı."
   },
   "menu": {
     "view_contract": "Sözleşmeyi Görüntüle",

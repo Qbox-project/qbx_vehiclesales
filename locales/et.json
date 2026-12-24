@@ -4,7 +4,9 @@
         "vehicle_does_not_exist": "Sõidukit ei eksisteeri",
         "not_enough_money": "Sul ei ole piisavalt raha",
         "finish_payments": "Peate lõpetama selle sõiduki tasumise, enne kui saate selle müüa.",
-        "no_space_on_lot": "Krundil pole teie auto jaoks ruumi!"
+        "no_space_on_lot": "Krundil pole teie auto jaoks ruumi!",
+        "invalid_price": "Sisesta kehtiv hind",
+        "sale_failed": "Müüki ei õnnestunud lõpule viia"
     },
     "success": {
         "sold_car_for_price": "Olete müünud oma auto hinnaga $%s",

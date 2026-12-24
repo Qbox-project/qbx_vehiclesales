@@ -4,7 +4,9 @@
         "vehicle_does_not_exist": "Fordonet existerar inte",
         "not_enough_money": "Du har inte tillräckligt med pengar",
         "finish_payments": "Du måste avsluta avbetalningen för fordonet innan du kan sälja det..",
-        "no_space_on_lot": "Det finns ingen plats för din bil på parkeringen!"
+        "no_space_on_lot": "Det finns ingen plats för din bil på parkeringen!",
+        "invalid_price": "Ange ett giltigt pris",
+        "sale_failed": "Försäljningen kunde inte slutföras"
     },
     "success": {
         "sold_car_for_price": "Du har sålt din bil för $%s",

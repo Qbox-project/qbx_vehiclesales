@@ -6,7 +6,9 @@
         "finish_payments": "Sie müssen dieses Fahrzeug abbezahlen, bevor Sie es verkaufen können.",
         "no_space_on_lot": "Es gibt keinen Platz für Ihr Auto auf dem Parkplatz!",
         "not_in_veh": "Sie befinden sich nicht in einem Fahrzeug!",
-        "not_for_sale": "Dieses Fahrzeug steht nicht zum verkauf!"
+        "not_for_sale": "Dieses Fahrzeug steht nicht zum verkauf!",
+        "invalid_price": "Geben Sie einen gültigen Preis ein",
+        "sale_failed": "Der Verkauf konnte nicht abgeschlossen werden"
     },
     "menu": {
         "view_contract": "Vertrag ansehen",

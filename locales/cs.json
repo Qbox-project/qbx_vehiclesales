@@ -6,7 +6,9 @@
         "finish_payments": "Musíte nejprve zaplatit toto vozidlo, než ho můžete prodat..",
         "no_space_on_lot": "Na pozemku není místo pro váš vůz!",
         "not_in_veh": "Nejste ve vozidle!",
-        "not_for_sale": "Toto vozidlo NENÍ na prodej!"
+        "not_for_sale": "Toto vozidlo NENÍ na prodej!",
+        "invalid_price": "Zadejte platnou cenu",
+        "sale_failed": "Prodej se nepodařilo dokončit"
     },
     "menu": {
         "view_contract": "Zobrazit Smlouvu",

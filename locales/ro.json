@@ -6,7 +6,9 @@
         "finish_payments": "Trebuie sa achiti de platit ratele, inainte de a putea vinde vehiculul...",
         "no_space_on_lot": "Din pacate, nu mai sunt spatii pentru a pune masina la vanzare!",
         "not_in_veh": "Nu esti intr-un vehicul!",
-        "not_for_sale": "Acest vehicul nu este de vanzare!"
+        "not_for_sale": "Acest vehicul nu este de vanzare!",
+        "invalid_price": "Introdu un pret valid",
+        "sale_failed": "Vanzarea nu a putut fi finalizata"
     },
     "menu": {
         "view_contract": "Vezi contractul",

@@ -6,7 +6,9 @@
         "finish_payments": "売却する前にこの車のローンを完済する必要があります..",
         "no_space_on_lot": "駐車場にスペースがありません！",
         "not_in_veh": "車両に乗っていません！",
-        "not_for_sale": "この車両は売り物ではありません！"
+        "not_for_sale": "この車両は売り物ではありません！",
+        "invalid_price": "有効な価格を入力してください",
+        "sale_failed": "売買を完了できませんでした"
     },
     "menu": {
         "view_contract": "契約書を見る",
