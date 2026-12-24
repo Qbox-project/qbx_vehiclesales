@@ -1,4 +1,4 @@
-local VEHICLES = exports.qbx_core:GetVehiclesByName()
+local VEHICLES = exports.qbx_core:GetVehiclesByHash()
 local MAX_PRICE = 2147483647
 -- Not a qbx_vehicles state, so garages, depots and vehicle persistence skip listed vehicles
 local LISTED_STATE = 100
@@ -51,6 +51,33 @@ end
 ---@return {id: integer, vehicle: string, plate: string, balance: integer?}?
 local function getOwnedVehicle(column, value, citizenid)
     return MySQL.single.await(('SELECT pv.id, pv.vehicle, pv.plate, vf.balance FROM player_vehicles pv LEFT JOIN vehicle_financing vf ON vf.vehicleId = pv.id WHERE pv.%s = ? AND pv.citizenid = ?'):format(column), {value, citizenid})
+end
+
+---Notifies the player if the vehicle they sit in is not theirs to sell.
+---@param source number
+---@param citizenid string
+---@return number? vehicle
+---@return {id: integer, vehicle: string, plate: string}? owned
+local function getVehicleToSell(source, citizenid)
+    local vehicle = GetVehiclePedIsIn(GetPlayerPed(source), false)
+    if not DoesEntityExist(vehicle) then
+        exports.qbx_core:Notify(source, locale('error.not_in_veh'), 'error', 4500)
+        return
+    end
+
+    local vehicleId = Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(qbx.getVehiclePlate(vehicle))
+    local owned = vehicleId and getOwnedVehicle('id', vehicleId, citizenid)
+    if not owned then
+        exports.qbx_core:Notify(source, locale('error.not_your_vehicle'), 'error', 3500)
+        return
+    end
+
+    if owned.balance and owned.balance > 0 then
+        exports.qbx_core:Notify(source, locale('error.finish_payments'), 'error', 3500)
+        return
+    end
+
+    return vehicle, owned
 end
 
 ---@param vehicleData {plate: string, oid: string}
@@ -201,27 +228,12 @@ RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehic
         return
     end
 
-    local vehicle = GetVehiclePedIsIn(GetPlayerPed(src), false)
-    if vehicle == 0 then
-        exports.qbx_core:Notify(src, locale('error.not_in_veh'), 'error', 4500)
-        return
-    end
-
     local citizenid = player.PlayerData.citizenid
-    local vehicleId = Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(qbx.getVehiclePlate(vehicle))
-    local owned = vehicleId and getOwnedVehicle('id', vehicleId, citizenid)
-    if not owned then
-        exports.qbx_core:Notify(src, locale('error.not_your_vehicle'), 'error', 3500)
-        return
-    end
-
-    if owned.balance and owned.balance > 0 then
-        exports.qbx_core:Notify(src, locale('error.finish_payments'), 'error', 3500)
-        return
-    end
+    local vehicle, owned = getVehicleToSell(src, citizenid)
+    if not vehicle or not owned then return end
 
     local props = vehicleData.mods
-    if type(props) == 'table' then
+    if type(props) == 'table' and DoesEntityExist(vehicle) then
         props.plate = owned.plate
         props.model = joaat(owned.vehicle)
         exports.qbx_vehicles:SaveVehicle(vehicle, {props = props})
@@ -230,13 +242,13 @@ RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehic
     local listed = commit({
         {
             query = 'UPDATE player_vehicles SET citizenid = NULL, license = NULL, state = ? WHERE id = ? AND citizenid = ?',
-            values = {LISTED_STATE, vehicleId, citizenid}
+            values = {LISTED_STATE, owned.id, citizenid}
         },
         {
             query = 'INSERT INTO occasion_vehicles (seller, price, description, plate, model, mods, occasionid, vehicleId) SELECT ?, ?, ?, plate, vehicle, mods, ?, id FROM player_vehicles WHERE id = ? AND citizenid IS NULL AND state = ?',
-            values = {citizenid, price, tostring(vehicleData.desc or ''), generateOID(), vehicleId, LISTED_STATE}
+            values = {citizenid, price, tostring(vehicleData.desc or ''), generateOID(), owned.id, LISTED_STATE}
         }
-    }) and MySQL.scalar.await('SELECT 1 FROM occasion_vehicles WHERE vehicleId = ?', {vehicleId})
+    }) and MySQL.scalar.await('SELECT 1 FROM occasion_vehicles WHERE vehicleId = ?', {owned.id})
 
     if not listed then
         exports.qbx_core:Notify(src, locale('error.sale_failed'), 'error', 3500)
@@ -249,28 +261,26 @@ RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehic
     TriggerEvent('qb-log:server:CreateLog', 'vehicleshop', 'Vehicle for Sale', 'red', ('**%s** has a %s priced at %s'):format(GetPlayerName(src), owned.vehicle, price))
 end)
 
----@param model number
----@return number price defaults to 0
-local function getVehPrice(model)
-    for _, v in pairs(VEHICLES) do
-        if v.hash == model then
-            return tonumber(v.price)
-        end
-    end
-    return 0
-end
-
-RegisterNetEvent('qb-occasions:server:sellVehicleBack', function(vehData)
+RegisterNetEvent('qb-occasions:server:sellVehicleBack', function()
     local src = source
     local player = exports.qbx_core:GetPlayer(src)
-    local plate = vehData.plate
-    local price = getVehPrice(vehData.model)
+    if not player then return end
+
+    local citizenid = player.PlayerData.citizenid
+    local vehicle, owned = getVehicleToSell(src, citizenid)
+    if not vehicle or not owned then return end
+
+    local price = tonumber(VEHICLES[joaat(owned.vehicle)]?.price) or 0
     local payout = math.floor(price * 0.5) -- This will give you half of the cars value
-    local success = MySQL.query.await('DELETE FROM player_vehicles WHERE plate = ? AND citizenid = ?', {plate, player.PlayerData.citizenid})
-    if success and success.affectedRows > 0 then -- only pay out after we delete the vehicle
-        player.Functions.AddMoney('bank', payout)
-        exports.qbx_core:Notify(src, (locale('success.sold_car_for_price'):format(payout)), 'success', 5500)
+    local success, deleted = pcall(MySQL.update.await, 'DELETE FROM player_vehicles WHERE id = ? AND citizenid = ?', {owned.id, citizenid})
+    if not success or deleted == 0 then
+        exports.qbx_core:Notify(src, locale('error.sale_failed'), 'error', 3500)
+        return
     end
+
+    exports.qbx_core:DeleteVehicle(vehicle)
+    addBankMoney(citizenid, payout, 'used-vehicle-sold-back')
+    exports.qbx_core:Notify(src, (locale('success.sold_car_for_price'):format(payout)), 'success', 5500)
 end)
 
 RegisterNetEvent('qb-occasions:server:buyVehicle', function(vehicleData)
@@ -327,6 +337,6 @@ RegisterNetEvent('qb-occasions:server:buyVehicle', function(vehicleData)
     TriggerEvent('qb-phone:server:sendNewMailToOffline', listing.seller, {
         sender = locale('mail.sender'),
         subject = locale('mail.subject'),
-        message = (locale('mail.message'):format(payout, VEHICLES[listing.model]?.name or listing.model))
+        message = (locale('mail.message'):format(payout, VEHICLES[joaat(listing.model)]?.name or listing.model))
     })
 end)
