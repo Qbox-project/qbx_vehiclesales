@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Prodali jste své auto za $%s",
         "car_up_for_sale": "Vaše auto bylo nabídnuto k prodeji! Cena - $%s",
+        "listing_removed": "Vaše nabídka byla odstraněna. Vozidlo s touto SPZ je již registrované.",
         "vehicle_bought": "Vozidlo Zakoupeno"
     },
     "info": {

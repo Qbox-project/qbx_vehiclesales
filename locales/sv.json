@@ -11,6 +11,7 @@
     "success": {
         "sold_car_for_price": "Du har sålt din bil för $%s",
         "car_up_for_sale": "Din bil har lagts ut till försäljning för $%s",
+        "listing_removed": "Din annons har tagits bort. Ett fordon med den här registreringsskylten är redan registrerat.",
         "vehicle_bought": "Fordon köpt"
     },
     "info": {

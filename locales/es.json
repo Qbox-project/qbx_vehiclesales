@@ -11,6 +11,7 @@
     "success": {
         "sold_car_for_price": "Has vendido tu coche por $%s",
         "car_up_for_sale": "¡Tu coche ha sido puesto a la venta! Precio - $%s",
+        "listing_removed": "Se ha retirado su anuncio. Ya hay un vehículo registrado con esta matrícula.",
         "vehicle_bought": "Vehículo comprado"
     },
     "info": {

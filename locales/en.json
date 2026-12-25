@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "You have sold your car for $%s",
         "car_up_for_sale": "Your car has been put up for sale! Price - $%s",
+        "listing_removed": "Your listing was removed. A vehicle with this plate is already registered.",
         "vehicle_bought": "Vehicle Bought"
     },
     "info": {

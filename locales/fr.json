@@ -11,6 +11,7 @@
     "success": {
         "sold_car_for_price": "Vous avez vendu votre véhicule pour: $%s",
         "car_up_for_sale": "Votre véhicule a été mis en vente! Prix - $%s",
+        "listing_removed": "Votre annonce a été retirée. Un véhicule avec cette plaque est déjà enregistré.",
         "vehicle_bought": "Véhicule acheté !"
     },
     "info": {

@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Sie haben Ihr Auto verkauft für $%s",
         "car_up_for_sale": "Ihr Auto ist zum Verkauf angeboten worden! Preis - $%s",
+        "listing_removed": "Ihr Angebot wurde entfernt. Ein Fahrzeug mit diesem Kennzeichen ist bereits registriert.",
         "vehicle_bought": "Gekauftes Fahrzeug"
     },
     "info": {

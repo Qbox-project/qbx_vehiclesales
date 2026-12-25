@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "je hebt je auto verkocht voor $%s",
         "car_up_for_sale": "Je auto is te koop gezet! Prijs - $%s",
+        "listing_removed": "Je advertentie is verwijderd. Er staat al een voertuig met dit kenteken geregistreerd.",
         "vehicle_bought": "Voertuig Gekocht"
     },
     "info": {
