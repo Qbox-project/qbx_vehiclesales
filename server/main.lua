@@ -254,7 +254,7 @@ end)
 RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehicleData)
     local src = source
     local player = exports.qbx_core:GetPlayer(src)
-    if not player then return end
+    if not player or type(vehicleData) ~= 'table' then return end
 
     local price = tonumber(vehiclePrice)
     price = price and math.floor(price + 0.5)
@@ -271,7 +271,7 @@ RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehic
     if type(props) == 'table' and DoesEntityExist(vehicle) then
         props.plate = owned.plate
         props.model = joaat(owned.vehicle)
-        exports.qbx_vehicles:SaveVehicle(vehicle, {props = props})
+        exports.qbx_vehicles:SaveVehicle(vehicle, {vehicleId = owned.id, props = props})
     end
 
     local listed = commit({
