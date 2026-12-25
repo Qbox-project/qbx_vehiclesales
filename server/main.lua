@@ -145,10 +145,20 @@ lib.callback.register('qb-occasions:server:getVehicles', function()
 end)
 
 lib.callback.register('qb-occasions:server:getSellerInformation', function(_, citizenId)
-    local result = MySQL.query.await('SELECT * FROM players WHERE citizenid = ?', {citizenId})
-    if result[1] then
-        return result[1]
-    end
+    if type(citizenId) ~= 'string' then return end
+
+    local result = MySQL.scalar.await('SELECT charinfo FROM players WHERE citizenid = ? AND EXISTS (SELECT 1 FROM occasion_vehicles WHERE seller = ?)', {citizenId, citizenId})
+    local charinfo = result and json.decode(result)
+    if not charinfo then return end
+
+    return {
+        charinfo = json.encode({
+            firstname = charinfo.firstname,
+            lastname = charinfo.lastname,
+            account = charinfo.account,
+            phone = charinfo.phone
+        })
+    }
 end)
 
 lib.callback.register('qb-vehiclesales:server:CheckModelName', function(_, plate)
