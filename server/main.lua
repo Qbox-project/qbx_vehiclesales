@@ -9,11 +9,13 @@ local claimedListings = {}
 local pendingSpawns = {}
 
 MySQL.ready(function()
+    if MySQL.single.await("SHOW COLUMNS FROM `occasion_vehicles` LIKE 'vehicleId'") then return end
+
     MySQL.query.await([[
         ALTER TABLE `occasion_vehicles`
-        ADD COLUMN IF NOT EXISTS `vehicleId` int(11) DEFAULT NULL,
-        ADD UNIQUE KEY IF NOT EXISTS `vehicleId` (`vehicleId`),
-        ADD CONSTRAINT `occasion_vehicles_vehicleId` FOREIGN KEY IF NOT EXISTS (`vehicleId`) REFERENCES `player_vehicles` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+        ADD COLUMN `vehicleId` int(11) DEFAULT NULL,
+        ADD UNIQUE KEY `vehicleId` (`vehicleId`),
+        ADD CONSTRAINT `occasion_vehicles_vehicleId` FOREIGN KEY (`vehicleId`) REFERENCES `player_vehicles` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
     ]])
 end)
 
