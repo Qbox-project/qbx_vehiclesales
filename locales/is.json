@@ -23,7 +23,7 @@
         "sold_car_for_price": "Þú hefur selt bílinn þinn fyrir ISK%s",
         "car_up_for_sale": "Bíllinn þinn hefur verið settur á sölu! Verð - ISK%s",
         "listing_removed": "Auglýsingin þín var fjarlægð. Ökutæki með þessu númeri er þegar skráð.",
-        "vehicle_bought": "Vehicle Bought"
+        "vehicle_bought": "Ökutæki keypt"
     },
     "info": {
         "confirm_cancel": "~g~Y~w~ - Staðfesta / ~r~N~w~ - Afturkalla ~g~",
