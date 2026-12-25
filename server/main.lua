@@ -194,6 +194,8 @@ AddEventHandler('playerDropped', function()
 end)
 
 lib.callback.register('qbx_vehiclesales:server:checkVehicleOwner', function(source, plate)
+    if type(plate) ~= 'string' then return false end
+
     local player = exports.qbx_core:GetPlayer(source)
     local owned = getOwnedVehicle('plate', plate, player.PlayerData.citizenid)
     if not owned then return false end
