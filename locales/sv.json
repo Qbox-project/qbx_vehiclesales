@@ -5,8 +5,19 @@
         "not_enough_money": "Du har inte tillräckligt med pengar",
         "finish_payments": "Du måste avsluta avbetalningen för fordonet innan du kan sälja det..",
         "no_space_on_lot": "Det finns ingen plats för din bil på parkeringen!",
+        "not_in_veh": "Du sitter inte i ett fordon!",
+        "not_for_sale": "Det här fordonet är INTE till salu!",
         "invalid_price": "Ange ett giltigt pris",
         "sale_failed": "Försäljningen kunde inte slutföras"
+    },
+    "menu": {
+        "view_contract": "Visa kontrakt",
+        "view_contract_int": "[E] Visa kontrakt",
+        "sell_vehicle": "Sälj fordon",
+        "sell_vehicle_help": "Sälj fordonet till andra medborgare!",
+        "sell_back": "Sälj tillbaka bilen!",
+        "sell_back_help": "Sälj tillbaka din bil direkt till ett lägre pris!",
+        "interaction": "[E] Sälj fordon"
     },
     "success": {
         "sold_car_for_price": "Du har sålt din bil för $%s",
