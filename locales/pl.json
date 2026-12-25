@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Sprzedano swój samochód za $%s",
         "car_up_for_sale": "Twój samochód został wystawiony na sprzedaż! Cena - $%s",
+        "listing_removed": "Twoje ogłoszenie zostało usunięte. Pojazd z tą tablicą rejestracyjną jest już zarejestrowany.",
         "vehicle_bought": "Pojazd zakupiony"
     },
     "info": {

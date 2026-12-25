@@ -22,6 +22,7 @@
   "success": {
     "sold_car_for_price": "Arabanı $%s karşılığında sattın.",
     "car_up_for_sale": "Araban satışa sunuldu! Fiyat - $%s",
+    "listing_removed": "İlanın kaldırıldı. Bu plakaya sahip bir araç zaten kayıtlı.",
     "vehicle_bought": "Araç Satın Alındı"
   },
   "info": {

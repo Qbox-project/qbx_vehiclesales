@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "車を $%s で売りました",
         "car_up_for_sale": "車が販売に出されました！価格 - $%s",
+        "listing_removed": "出品を取り消しました。このナンバープレートの車両はすでに登録されています。",
         "vehicle_bought": "車両を購入しました"
     },
     "info": {

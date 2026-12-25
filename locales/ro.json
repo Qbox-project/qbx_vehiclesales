@@ -22,6 +22,7 @@
     "success": {
         "sold_car_for_price": "Ai vandut vehiculul pentru suma de $%s",
         "car_up_for_sale": "Vehiculul tau a fost pus la vanzare! Pretul - $%s",
+        "listing_removed": "Anuntul tau a fost eliminat. Un vehicul cu acest numar este deja inregistrat.",
         "vehicle_bought": "Vehiculul a fost cumparat"
     },
     "info": {

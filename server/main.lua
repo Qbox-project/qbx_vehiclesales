@@ -83,7 +83,7 @@ end
 ---@param vehicleData {plate: string, oid: string}
 ---@return table? listing
 local function getListing(vehicleData)
-    local listing = MySQL.single.await('SELECT ov.*, pv.citizenid AS owner FROM occasion_vehicles ov LEFT JOIN player_vehicles pv ON pv.id = ov.vehicleId WHERE ov.plate = ? AND ov.occasionid = ?', {vehicleData.plate, vehicleData.oid})
+    local listing = MySQL.single.await('SELECT ov.*, pv.citizenid AS owner, (SELECT COALESCE(vehicle, \'\') FROM player_vehicles WHERE plate = ? LIMIT 1) AS plateModel FROM occasion_vehicles ov LEFT JOIN player_vehicles pv ON pv.id = ov.vehicleId WHERE ov.plate = ? AND ov.occasionid = ?', {vehicleData.plate, vehicleData.plate, vehicleData.oid})
     if not listing or claimedListings[listing.id] then return end
     if not listing.owner then return listing end
 
@@ -214,10 +214,33 @@ RegisterNetEvent('qb-occasions:server:ReturnVehicle', function(vehicleData)
         return
     end
 
+    -- Listings made before vehicleId existed do not reserve their plate, so a vehicle may be using it by now
+    local isPlateTaken = not listing.vehicleId and listing.plateModel ~= nil
+    local isRecreated = isPlateTaken and joaat(listing.plateModel) == joaat(listing.model)
+    if isPlateTaken and not isRecreated then
+        local props = json.decode(listing.mods)
+        props.plate = qbx.generateRandomPlate()
+        listing.plate = props.plate
+        listing.mods = json.encode(props)
+    end
+
     claimedListings[listing.id] = true
-    if not transferListing(listing, player) then
+    local success
+    if isRecreated then
+        success = commit({{query = 'DELETE FROM occasion_vehicles WHERE id = ?', values = {listing.id}}})
+    else
+        success = transferListing(listing, player)
+    end
+
+    if not success then
         claimedListings[listing.id] = nil
         exports.qbx_core:Notify(src, locale('error.sale_failed'), 'error', 3500)
+        return
+    end
+
+    if isRecreated then
+        exports.qbx_core:Notify(src, locale('success.listing_removed'), 'success', 5500)
+        TriggerClientEvent('qb-occasion:client:refreshVehicles', -1)
         return
     end
 

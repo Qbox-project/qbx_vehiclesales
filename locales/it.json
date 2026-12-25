@@ -11,6 +11,7 @@
     "success": {
         "sold_car_for_price": "Hai venduto la tua auto per $%s",
         "car_up_for_sale": "La tua auto è stata messa in vendita! Prezzo - $%s",
+        "listing_removed": "Il tuo annuncio è stato rimosso. Un veicolo con questa targa è già registrato.",
         "vehicle_bought": "Veicolo Acquistato"
     },
     "info": {

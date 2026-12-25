@@ -11,6 +11,7 @@
     "success": {
         "sold_car_for_price": "Olete müünud oma auto hinnaga $%s",
         "car_up_for_sale": "Teie auto on müüki pandud! Hind – %s $",
+        "listing_removed": "Teie kuulutus eemaldati. Selle numbrimärgiga sõiduk on juba registreeritud.",
         "vehicle_bought": "Sõiduk ostetud"
     },
     "info": {
