@@ -285,7 +285,7 @@ RegisterNetEvent('qb-occasions:server:sellVehicle', function(vehiclePrice, vehic
             values = {LISTED_STATE, owned.id, citizenid}
         },
         {
-            query = 'INSERT INTO occasion_vehicles (seller, price, description, plate, model, mods, occasionid, vehicleId) SELECT ?, ?, ?, plate, vehicle, mods, ?, id FROM player_vehicles WHERE id = ? AND citizenid IS NULL AND state = ?',
+            query = 'INSERT INTO occasion_vehicles (seller, price, description, plate, model, mods, occasionid, vehicleId) SELECT ?, ?, LEFT(?, 500), plate, vehicle, mods, ?, id FROM player_vehicles WHERE id = ? AND citizenid IS NULL AND state = ?',
             values = {citizenid, price, tostring(vehicleData.desc or ''), generateOID(), owned.id, LISTED_STATE}
         }
     }) and MySQL.scalar.await('SELECT 1 FROM occasion_vehicles WHERE vehicleId = ?', {owned.id})
