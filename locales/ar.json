@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - ﻢﻌﻧ | [~r~8~w~] - ﻻ",
         "place_vehicle_for_sale": "[~g~E~w~] - ﻊﻴﺒﻠﻟ ﺓﺭﺎﻴﺴﻟﺍ ﻊﺿﻭ"
     },
+    "ui": {
+        "seller_name": "اسم البائع",
+        "bank_account": "رقم الحساب البنكي",
+        "phone_number": "رقم الهاتف",
+        "license_plate": "لوحة المركبة",
+        "description_sell": "وصف المركبة، 500 حرف كحد أقصى",
+        "description_buy": "وصف المركبة",
+        "description_placeholder": "أدخل وصف مركبتك هنا",
+        "selling_price": "سعر البيع",
+        "price_placeholder": "أدخل سعر المركبة",
+        "tax": "الضريبة",
+        "dealer_cut": "حصة موزلي",
+        "total_yield": "صافي العائد",
+        "vehicle_price": "سعر المركبة",
+        "sell": "بيع",
+        "buy": "شراء",
+        "take_back": "استرجاع",
+        "price_required": "سعر البيع مطلوب",
+        "price_not_number": "يجب أن يكون السعر رقماً فقط"
+    },
     "charinfo": {
         "firstname": "ليس",
         "lastname": "معروف",

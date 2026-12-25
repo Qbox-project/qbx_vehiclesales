@@ -1,5 +1,6 @@
 return {
     useTarget = false,
+    uiDesign = 'paper', -- 'paper', 'parchment' or 'tablet'
     zones = {
         sandyOccasions = {
             businessName = "Vehicle Sales Contract - Larry's Vehicle Sales",

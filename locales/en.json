@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Yes | [~r~8~w~] - No",
         "place_vehicle_for_sale": "[~g~E~w~] - Place Vehicle For Sale By Owner"
     },
+    "ui": {
+        "seller_name": "Name of seller",
+        "bank_account": "Bank account number",
+        "phone_number": "Telephone number",
+        "license_plate": "Vehicle license plate",
+        "description_sell": "Vehicle description, maximum 500 characters",
+        "description_buy": "Vehicle description",
+        "description_placeholder": "Enter your vehicle description here",
+        "selling_price": "Selling price",
+        "price_placeholder": "Enter vehicle price",
+        "tax": "Tax",
+        "dealer_cut": "Mosely's cut",
+        "total_yield": "Total yield",
+        "vehicle_price": "Vehicle price",
+        "sell": "Sell",
+        "buy": "Buy",
+        "take_back": "Take back",
+        "price_required": "Sale price required",
+        "price_not_number": "Price must be a numeric value only"
+    },
     "charinfo": {
         "firstname": "not",
         "lastname": "known",

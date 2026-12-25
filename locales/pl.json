@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Tak | [~r~8~w~] - Nie",
         "place_vehicle_for_sale": "[~g~E~w~] - Wystaw pojazd na sprzedaż prywatną"
     },
+    "ui": {
+        "seller_name": "Imię i nazwisko sprzedawcy",
+        "bank_account": "Numer konta bankowego",
+        "phone_number": "Numer telefonu",
+        "license_plate": "Numer rejestracyjny pojazdu",
+        "description_sell": "Opis pojazdu, maksymalnie 500 znaków",
+        "description_buy": "Opis pojazdu",
+        "description_placeholder": "Wpisz tutaj opis swojego pojazdu",
+        "selling_price": "Cena sprzedaży",
+        "price_placeholder": "Wpisz cenę pojazdu",
+        "tax": "Podatek",
+        "dealer_cut": "Prowizja Mosely'ego",
+        "total_yield": "Zysk całkowity",
+        "vehicle_price": "Cena pojazdu",
+        "sell": "Sprzedaj",
+        "buy": "Kup",
+        "take_back": "Odbierz",
+        "price_required": "Wymagana jest cena sprzedaży",
+        "price_not_number": "Cena musi być wyłącznie liczbą"
+    },
     "charinfo": {
         "firstname": "nieznane",
         "lastname": "nieznane",

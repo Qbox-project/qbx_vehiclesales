@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Si | [~r~8~w~] - No",
         "place_vehicle_for_sale": "[~g~E~w~] - Metti veicolo in vendita"
     },
+    "ui": {
+        "seller_name": "Nome del venditore",
+        "bank_account": "Numero di conto bancario",
+        "phone_number": "Numero di telefono",
+        "license_plate": "Targa del veicolo",
+        "description_sell": "Descrizione del veicolo, massimo 500 caratteri",
+        "description_buy": "Descrizione del veicolo",
+        "description_placeholder": "Inserisci qui la descrizione del tuo veicolo",
+        "selling_price": "Prezzo di vendita",
+        "price_placeholder": "Inserisci il prezzo del veicolo",
+        "tax": "Tasse",
+        "dealer_cut": "Commissione di Mosely",
+        "total_yield": "Ricavo totale",
+        "vehicle_price": "Prezzo del veicolo",
+        "sell": "Vendi",
+        "buy": "Compra",
+        "take_back": "Riprendi",
+        "price_required": "Il prezzo di vendita è obbligatorio",
+        "price_not_number": "Il prezzo deve essere solo un valore numerico"
+    },
     "charinfo": {
         "firstname": "non",
         "lastname": "conosciuto",

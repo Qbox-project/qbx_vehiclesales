@@ -37,6 +37,26 @@
     "yes_no": "[~g~7~w~] - Evet | [~r~8~w~] - Hayır",
     "place_vehicle_for_sale": "[~g~E~w~] - Aracı Sahibinden Satışa Koy"
   },
+  "ui": {
+    "seller_name": "Satıcının adı",
+    "bank_account": "Banka hesap numarası",
+    "phone_number": "Telefon numarası",
+    "license_plate": "Araç plakası",
+    "description_sell": "Araç açıklaması, en fazla 500 karakter",
+    "description_buy": "Araç açıklaması",
+    "description_placeholder": "Araç açıklamasını buraya yazın",
+    "selling_price": "Satış fiyatı",
+    "price_placeholder": "Araç fiyatını girin",
+    "tax": "Vergi",
+    "dealer_cut": "Mosely'nin payı",
+    "total_yield": "Toplam kazanç",
+    "vehicle_price": "Araç fiyatı",
+    "sell": "Sat",
+    "buy": "Satın al",
+    "take_back": "Geri al",
+    "price_required": "Satış fiyatı gerekli",
+    "price_not_number": "Fiyat yalnızca sayısal bir değer olmalıdır"
+  },
   "charinfo": {
     "firstname": "Bilinmiyor",
     "lastname": "Bilinmiyor",

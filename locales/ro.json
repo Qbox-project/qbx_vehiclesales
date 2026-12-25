@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Da | [~r~8~w~] - Nu",
         "place_vehicle_for_sale": "[~g~E~w~] - Vanzare vehicul de la proprietar"
     },
+    "ui": {
+        "seller_name": "Numele vânzătorului",
+        "bank_account": "Număr cont bancar",
+        "phone_number": "Număr de telefon",
+        "license_plate": "Număr de înmatriculare",
+        "description_sell": "Descrierea vehiculului, maximum 500 de caractere",
+        "description_buy": "Descrierea vehiculului",
+        "description_placeholder": "Introdu aici descrierea vehiculului tău",
+        "selling_price": "Preț de vânzare",
+        "price_placeholder": "Introdu prețul vehiculului",
+        "tax": "Taxă",
+        "dealer_cut": "Comisionul lui Mosely",
+        "total_yield": "Câștig total",
+        "vehicle_price": "Prețul vehiculului",
+        "sell": "Vinde",
+        "buy": "Cumpără",
+        "take_back": "Ia înapoi",
+        "price_required": "Prețul de vânzare este obligatoriu",
+        "price_not_number": "Prețul trebuie să fie doar o valoare numerică"
+    },
     "charinfo": {
         "firstname": "Necunoscut",
         "lastname": "Necunoscut",

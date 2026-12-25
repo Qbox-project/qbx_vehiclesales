@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Já | [~r~8~w~] - Nei",
         "place_vehicle_for_sale": "[~g~E~w~] - Settu ökutæki til sölu af eiganda"
     },
+    "ui": {
+        "seller_name": "Nafn seljanda",
+        "bank_account": "Bankareikningsnúmer",
+        "phone_number": "Símanúmer",
+        "license_plate": "Skráningarnúmer ökutækis",
+        "description_sell": "Lýsing á ökutæki, hámark 500 stafir",
+        "description_buy": "Lýsing á ökutæki",
+        "description_placeholder": "Skrifaðu lýsingu á ökutækinu hér",
+        "selling_price": "Söluverð",
+        "price_placeholder": "Sláðu inn verð ökutækis",
+        "tax": "Skattur",
+        "dealer_cut": "Hlutur Mosely",
+        "total_yield": "Heildarhagnaður",
+        "vehicle_price": "Verð ökutækis",
+        "sell": "Selja",
+        "buy": "Kaupa",
+        "take_back": "Taka til baka",
+        "price_required": "Söluverð vantar",
+        "price_not_number": "Verð má aðeins vera tölugildi"
+    },
     "charinfo": {
         "firstname": "ekki",
         "lastname": "þekktur",

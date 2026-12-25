@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] – jah | [~r~8~w~] – Ei",
         "place_vehicle_for_sale": "[~g~E~w~] – sõiduki müük omaniku poolt"
     },
+    "ui": {
+        "seller_name": "Müüja nimi",
+        "bank_account": "Pangakonto number",
+        "phone_number": "Telefoninumber",
+        "license_plate": "Sõiduki registreerimisnumber",
+        "description_sell": "Sõiduki kirjeldus, kuni 500 tähemärki",
+        "description_buy": "Sõiduki kirjeldus",
+        "description_placeholder": "Sisesta siia sõiduki kirjeldus",
+        "selling_price": "Müügihind",
+        "price_placeholder": "Sisesta sõiduki hind",
+        "tax": "Maks",
+        "dealer_cut": "Mosely osa",
+        "total_yield": "Kogutulu",
+        "vehicle_price": "Sõiduki hind",
+        "sell": "Müü",
+        "buy": "Osta",
+        "take_back": "Võta tagasi",
+        "price_required": "Müügihind on kohustuslik",
+        "price_not_number": "Hind peab olema ainult arv"
+    },
     "charinfo": {
         "firstname": "mitte",
         "lastname": "teatud",
