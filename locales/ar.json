@@ -5,8 +5,19 @@
         "not_enough_money": "ليس لديك ما يكفي من المال",
         "finish_payments": "يجب عليك إنهاء سداد هذه السيارة قبل بيعها",
         "no_space_on_lot": "لا توجد مساحة لسيارتك",
+        "not_in_veh": "أنت لست في سيارة!",
+        "not_for_sale": "هذه السيارة ليست للبيع!",
         "invalid_price": "أدخل سعرًا صالحًا",
         "sale_failed": "تعذر إتمام عملية البيع"
+    },
+    "menu": {
+        "view_contract": "عرض العقد",
+        "view_contract_int": "[E] عرض العقد",
+        "sell_vehicle": "بيع السيارة",
+        "sell_vehicle_help": "بع سيارتك لمواطنين آخرين!",
+        "sell_back": "بيع السيارة للمعرض!",
+        "sell_back_help": "بع سيارتك للمعرض فورًا بسعر مخفض!",
+        "interaction": "[E] بيع السيارة"
     },
     "success": {
         "sold_car_for_price": "$%s لقد قمت ببيع سيارتك مقابل",

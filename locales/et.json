@@ -5,8 +5,19 @@
         "not_enough_money": "Sul ei ole piisavalt raha",
         "finish_payments": "Peate lõpetama selle sõiduki tasumise, enne kui saate selle müüa.",
         "no_space_on_lot": "Krundil pole teie auto jaoks ruumi!",
+        "not_in_veh": "Te ei ole sõidukis!",
+        "not_for_sale": "See sõiduk EI ole müügiks!",
         "invalid_price": "Sisesta kehtiv hind",
         "sale_failed": "Müüki ei õnnestunud lõpule viia"
+    },
+    "menu": {
+        "view_contract": "Vaata lepingut",
+        "view_contract_int": "[E] Vaata lepingut",
+        "sell_vehicle": "Müü sõiduk",
+        "sell_vehicle_help": "Müüge sõiduk kaaskodanikele!",
+        "sell_back": "Müü auto tagasi!",
+        "sell_back_help": "Müüge oma auto kohe alandatud hinnaga tagasi!",
+        "interaction": "[E] Müü sõiduk"
     },
     "success": {
         "sold_car_for_price": "Olete müünud oma auto hinnaga $%s",

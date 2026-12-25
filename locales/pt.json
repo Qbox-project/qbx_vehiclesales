@@ -5,8 +5,19 @@
         "not_enough_money": "Não tens dinheiro suficiente",
         "finish_payments": "Tens que terminar de pagar este veículo antes de o conseguires vender...",
         "no_space_on_lot": "Não existem lugares livres neste parque para o teu veículo!",
+        "not_in_veh": "Não estás num veículo!",
+        "not_for_sale": "Este veículo NÃO está à venda!",
         "invalid_price": "Introduz um preço válido",
         "sale_failed": "Não foi possível concluir a venda"
+    },
+    "menu": {
+        "view_contract": "Ver Contrato",
+        "view_contract_int": "[E] Ver Contrato",
+        "sell_vehicle": "Vender Veículo",
+        "sell_vehicle_help": "Vende o teu veículo a outros cidadãos!",
+        "sell_back": "Vender o carro de volta!",
+        "sell_back_help": "Vende já o teu carro de volta por um preço reduzido!",
+        "interaction": "[E] Vender Veículo"
     },
     "success": {
         "sold_car_for_price": "Vendeste a tua viatura por $%s",

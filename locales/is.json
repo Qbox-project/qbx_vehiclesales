@@ -5,8 +5,19 @@
         "not_enough_money": "Þú átt ekki nóg af peningum",
         "finish_payments": "Þú verður að klára að borga af þessu ökutæki, áður en þú getur selt það..",
         "no_space_on_lot": "Það er ekki pláss fyrir bílinn þinn á lóðinni!",
+        "not_in_veh": "Þú ert ekki í ökutæki!",
+        "not_for_sale": "Þetta ökutæki er EKKI til sölu!",
         "invalid_price": "Sláðu inn gilt verð",
         "sale_failed": "Ekki tókst að ljúka sölunni"
+    },
+    "menu": {
+        "view_contract": "Skoða samning",
+        "view_contract_int": "[E] Skoða samning",
+        "sell_vehicle": "Selja ökutæki",
+        "sell_vehicle_help": "Seldu samborgurum þínum ökutækið!",
+        "sell_back": "Selja bílinn til baka!",
+        "sell_back_help": "Seldu bílinn þinn strax til baka á lækkuðu verði!",
+        "interaction": "[E] Selja ökutæki"
     },
     "success": {
         "sold_car_for_price": "Þú hefur selt bílinn þinn fyrir ISK%s",
