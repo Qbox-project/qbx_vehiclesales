@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Ja | [~r~8~w~] - Nej",
         "place_vehicle_for_sale": "[~g~E~w~] - Sätt fordonet till försäljning av ägaren"
     },
+    "ui": {
+        "seller_name": "Säljarens namn",
+        "bank_account": "Bankkontonummer",
+        "phone_number": "Telefonnummer",
+        "license_plate": "Fordonets registreringsnummer",
+        "description_sell": "Fordonsbeskrivning, högst 500 tecken",
+        "description_buy": "Fordonsbeskrivning",
+        "description_placeholder": "Skriv en beskrivning av ditt fordon här",
+        "selling_price": "Försäljningspris",
+        "price_placeholder": "Ange fordonets pris",
+        "tax": "Skatt",
+        "dealer_cut": "Moselys andel",
+        "total_yield": "Total intäkt",
+        "vehicle_price": "Fordonets pris",
+        "sell": "Sälj",
+        "buy": "Köp",
+        "take_back": "Ta tillbaka",
+        "price_required": "Försäljningspris krävs",
+        "price_not_number": "Priset får endast vara ett tal"
+    },
     "charinfo": {
         "firstname": "Inte",
         "lastname": "Känt",

@@ -77,10 +77,35 @@ local function despawnOccasionsVehicles()
     table.wipe(entityZones)
 end
 
+local function getUiLabels()
+    return {
+        sellerName = locale('ui.seller_name'),
+        bankAccount = locale('ui.bank_account'),
+        phoneNumber = locale('ui.phone_number'),
+        licensePlate = locale('ui.license_plate'),
+        descriptionSell = locale('ui.description_sell'),
+        descriptionBuy = locale('ui.description_buy'),
+        descriptionPlaceholder = locale('ui.description_placeholder'),
+        sellingPrice = locale('ui.selling_price'),
+        pricePlaceholder = locale('ui.price_placeholder'),
+        tax = locale('ui.tax'),
+        dealerCut = locale('ui.dealer_cut'),
+        totalYield = locale('ui.total_yield'),
+        vehiclePrice = locale('ui.vehicle_price'),
+        sell = locale('ui.sell'),
+        buy = locale('ui.buy'),
+        takeBack = locale('ui.take_back'),
+        priceRequired = locale('ui.price_required'),
+        priceNotNumber = locale('ui.price_not_number')
+    }
+end
+
 local function openSellContract(bool)
     SetNuiFocus(bool, bool)
     SendNUIMessage({
         action = 'sellVehicle',
+        design = config.uiDesign,
+        labels = getUiLabels(),
         showTakeBackOption = false,
         bizName = config.zones[zone].businessName,
         sellerData = {
@@ -97,6 +122,8 @@ local function openBuyContract(sellerData, vehicleData)
     SetNuiFocus(true, true)
     SendNUIMessage({
         action = 'buyVehicle',
+        design = config.uiDesign,
+        labels = getUiLabels(),
         showTakeBackOption = sellerData.charinfo.firstname == QBX.PlayerData.charinfo.firstname and sellerData.charinfo.lastname == QBX.PlayerData.charinfo.lastname,
         bizName = config.zones[zone].businessName,
         sellerData = {

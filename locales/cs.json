@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Ano | [~r~8~w~] - Ne",
         "place_vehicle_for_sale": "[~g~E~w~] - Umístit vozidlo na prodej od majitele"
     },
+    "ui": {
+        "seller_name": "Jméno prodejce",
+        "bank_account": "Číslo bankovního účtu",
+        "phone_number": "Telefonní číslo",
+        "license_plate": "Registrační značka vozidla",
+        "description_sell": "Popis vozidla, maximálně 500 znaků",
+        "description_buy": "Popis vozidla",
+        "description_placeholder": "Zde zadejte popis vozidla",
+        "selling_price": "Prodejní cena",
+        "price_placeholder": "Zadejte cenu vozidla",
+        "tax": "Daň",
+        "dealer_cut": "Podíl pro Mosely",
+        "total_yield": "Celkový výnos",
+        "vehicle_price": "Cena vozidla",
+        "sell": "Prodat",
+        "buy": "Koupit",
+        "take_back": "Vzít zpět",
+        "price_required": "Je vyžadována prodejní cena",
+        "price_not_number": "Cena musí být pouze číslo"
+    },
     "charinfo": {
         "firstname": "neznámé",
         "lastname": "neznámé",

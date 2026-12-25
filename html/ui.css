@@ -1,297 +1,295 @@
-body {
-    overflow: hidden;
+html {
+    font-size: 1.48vh;
+}
 
-    /* Start the interface hidden */
+body {
+    margin: 0;
+    overflow: hidden;
     display: none;
 }
 
-.container {
-    overflow: hidden;
-}
-
-.centred {
-    /* Centering code found https://css-tricks.com/quick-css-trick-how-to-center-an-object-exactly-in-the-center/ */
+#app {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-}
-
-.centred-h {
-    position: fixed;
-    left: 50%;
-    transform: translate(-50%, 0%);
-
-}
-
-#sell-contract {
-    max-width: 700px;
-    max-height: 70vh;
-    width: 35vw;
-    height: 75vh;
-
-    border-radius: 15px;
-    background-color: white;
-
-    padding: 10px;
-
-}
-
-#buy-contract {
-    position: absolute;
-    width: 165vh;
-    margin: 0 auto;
-    left: 0;
-    right: 0;
-    user-select: none;
-}
-
-#buy-vehicle-desc {
-    position: absolute;
-    left: 66.8vh;
-    bottom: 48vh;
-    font-family: 'Poppins';
-    font-size: 13px;
-    width: 45vh;
-    overflow: hidden;
-    word-wrap: break-word;
-}
-
-.vehicle-description:hover {
-    background-color: rgba(214, 214, 214, 0.589);
-}
-
-.vehicle-description:focus {
-    background-color: rgba(214, 214, 214, 0.589);
-}
-
-.vehicle-description::placeholder {
-    text-align: left;
-}
-
-#sell-vehicle {
-    width: 60px;
-    height: 35px;
-    background: rgb(141, 141, 141);
-    margin: 0 auto;
-    margin-top: 5px;
-    left: 0;
-    right: 0;
-    border-radius: 2px;
-    transition: all 0.1s ease-in-out;
-}
-
-#sell-vehicle:hover {
-    background: rgb(179, 179, 179);
-}
-
-#sell-vehicle > p {
-    text-align: center;
-    line-height: 2.9vh;
-    color: white;
-    font-family: 'Poppins';
-    font-size: 12px;
-    font-weight: bold;
-}
-
-input.vehicle-sell-price::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
-    color: white;
-    opacity: 1; /* Firefox */
-}
-
-#buy-vehicle, #buy-vehicle-back {
-    width: 60px;
-    height: 35px;
-    background: rgb(141, 141, 141);
-    bottom: 22vh;
-    margin: 0 auto;
-    left: 0;
-    right: 0;
-    border-radius: 2px;
-    transition: all 0.1s ease-in-out;
-    user-select: none;
-}
-
-#buy-vehicle:hover, #buy-vehicle-back:hover {
-    background: rgb(179, 179, 179);
-}
-
-#buy-vehicle > p, #buy-vehicle-back > p {
-    text-align: center;
-    line-height: 2.9vh;
-    color: white;
-    font-family: 'Poppins';
-    font-size: 12px;
-    font-weight: bold;
-}
-
-#form-header {
-    height: 160px;
-    border-bottom: solid;
-    border-color: black;
-    border-width: 2px;
-    padding-left: 20px;
-    margin-bottom: 30px;
-
+    inset: 0;
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
 }
 
-.v-centred-container {
-    /* Needed for child elements to align relative to form-header */
-    position: relative;
-
+.contract {
+    display: flex;
+    max-width: 94vw;
+    max-height: 94vh;
 }
 
-.vertical-center {
-    margin: 0;
-    position: absolute;
-    top: 50%;
-    -ms-transform: translateY(-50%);
-    transform: translateY(-50%);
-  }
+.sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-y: auto;
+    color: var(--ink);
+    font-family: var(--font);
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: var(--rule-head);
+}
 
 .logo {
-    width: 20%;
-    text-align: center;
-    padding-top: 10px;
-    padding-bottom: 10px;
-
+    width: 6rem;
+    height: 5rem;
+    object-fit: contain;
 }
 
-#biz-name {
-    width: 65%;
-    text-align: center;
-    font-family: 'Poppins';
-    font-size: 1.3em;
-    font-weight: bold;
-
+h1 {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 1.75rem;
+    line-height: 1.25;
 }
 
-#the-form {
-    margin-top: 80px;
-
-    width: 80%;
-    height: 70%;
-
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
 }
 
-ul {
-    list-style-type: none;
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 1.6rem;
+    align-content: start;
+}
+
+.deal {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.value {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.1rem;
+    border-bottom: var(--rule);
+    font-size: 1.15rem;
+    line-height: 1.8rem;
+    overflow-wrap: anywhere;
+}
+
+.caption {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+textarea, input {
+    border: 0;
+    outline: 0;
+    background: var(--input);
+    color: inherit;
+    font: inherit;
+}
+
+textarea.value {
+    display: block;
+    height: 7.2rem;
+    resize: none;
+    border-bottom: var(--rule);
+    font-size: 1.05rem;
+}
+
+textarea:focus, input:focus, button:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.description {
+    min-height: 7.2rem;
+    max-height: 12rem;
+    overflow-y: auto;
+}
+
+.pricing {
+    margin: 0;
+}
+
+.pricing > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.05rem;
+}
+
+.pricing dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+.pricing input {
+    width: 14rem;
+    padding: 0.3rem 0.5rem;
+    text-align: right;
+}
+
+.pricing > .total {
+    border-bottom: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 
 .errors {
-    font-family: 'Poppins';
-    background-color: crimson;
-    width: 80%;
-    border-radius: 3px;
-    border-color: rgba(0, 0, 0, 0.555);
-    padding: 10px;
-    margin-top: 20px;
-
+    margin: 0;
+    padding: 0.7rem 1rem;
+    list-style: none;
+    border: 2px solid #a12622;
+    color: #a12622;
+    font-weight: 700;
 }
 
-.form-entry {
-    /* margin-top: 20px; */
-    height: 13%;
+footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: auto;
 }
 
-.form-entry input {
-    width: 90%;
-    padding-left: 5px;
+button {
+    min-width: 10rem;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 700 1.1rem var(--font);
+    cursor: pointer;
 }
 
-.form-field {
-    font-family: 'Poppins';
-    font-size: 14px;
-    padding-bottom: 2px;
-    border-bottom: solid;
-    border-color: black;
-    border-width: 3px;
+button:hover {
+    filter: brightness(1.15);
 }
 
-.form-field-summary {
-    font-weight: bold;
+button.secondary {
+    background: transparent;
+    color: var(--accent);
 }
 
-.vehicle-description {
-    /* left: 66.5vh;
-    bottom: 48vh;
-    width: 45vh;
-    height: 2vh; */
-
-    outline: none;
-    background: none;
-    font-family: 'Poppins';
-    transition: background-color 0.1s ease-in-out;
-    overflow:hidden;
-    display:inline-block;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.paper {
+    --ink: #17191c;
+    --muted: #5d636b;
+    --line: #d8dbdf;
+    --accent: #1f3a68;
+    --on-accent: #ffffff;
+    --input: #f3f5f7;
+    --font: "Segoe UI", Arial, sans-serif;
+    --font-head: Cambria, Georgia, serif;
+    --rule: 1px solid #17191c;
+    --rule-head: 3px double #17191c;
+    --radius: 2px;
+    width: 46rem;
+    height: 62rem;
 }
 
-.vehicle-sell-price {
+.paper .sheet {
+    padding: 3rem 3.2rem;
+    background: #fdfdfb;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+}
+
+.parchment {
+    --ink: #3b2714;
+    --muted: #6e5130;
+    --line: rgba(84, 55, 25, 0.35);
+    --accent: #7a2618;
+    --on-accent: #f6e7c4;
+    --input: rgba(255, 244, 214, 0.35);
+    --font: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-head: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --rule: 1px solid rgba(59, 39, 20, 0.75);
+    --rule-head: 4px double #5a3b1c;
+    --radius: 3px;
+    width: 46rem;
+    height: 62rem;
+}
+
+.parchment .sheet {
+    padding: 3rem 3.2rem;
+    border-radius: 4px 7px 3px 6px;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(120, 76, 30, 0.22), transparent 18%),
+        radial-gradient(circle at 88% 72%, rgba(120, 76, 30, 0.18), transparent 22%),
+        radial-gradient(circle at 70% 8%, rgba(120, 76, 30, 0.12), transparent 14%),
+        radial-gradient(ellipse at center, #e8d3a4 45%, #cfae74 85%, #a98249 100%);
+    box-shadow: inset 0 0 3rem rgba(90, 55, 20, 0.55), 0 1rem 3rem rgba(0, 0, 0, 0.5);
+}
+
+.parchment .logo {
+    filter: sepia(0.8);
+}
+
+.tablet {
+    --ink: #1c1c1e;
+    --muted: #6b6b72;
+    --line: #e2e2e7;
+    --accent: #0a63d1;
+    --on-accent: #ffffff;
+    --input: #eeeef2;
+    --font: "Segoe UI", Arial, sans-serif;
+    --font-head: "Segoe UI Semibold", "Segoe UI", sans-serif;
+    --rule: 1px solid #c7c7cc;
+    --rule-head: 1px solid #d1d1d6;
+    --radius: 0.8rem;
+    position: relative;
+    box-sizing: border-box;
+    width: 76rem;
+    height: 54rem;
+    padding: 2rem;
+    border: 2px solid #5b5d63;
+    border-radius: 3rem;
+    background: #151517;
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+}
+
+.tablet::before {
+    content: "";
     position: absolute;
-    font-size: 12px;
-    border: none;
-    outline: none;
-    background: none;
+    top: 0.7rem;
+    left: calc(50% - 0.3rem);
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #2c3a4d;
 }
 
-table {
-    font-family: 'Poppins';
-    font-size: 12px;
-
-    border: solid;
-    border-color: black;
-    background: lightslategray;
+.tablet .sheet {
+    padding: 2.4rem 2.8rem;
+    border-radius: 1.3rem;
+    background: #ffffff;
 }
 
-.pricing-table {
-    margin-bottom: 15px;
-    width: 50%;
+.tablet .body {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3rem;
 }
 
-.table-field-heading {
-    font-weight: 1000;
-}
-
-#buy-price {
-    position: absolute;
-    left: 87vh;
-    bottom: 35.8vh;
-    font-family: 'Poppins';
-    font-size: 12px;
-}
-
-#buy-seller-name {
-    position: absolute;
-    left: 66.8vh;
-    top: 21.5vh;
-    font-family: 'Poppins';
-    font-size: 14px;
-}
-
-#buy-seller-banknr {
-    position: absolute;
-    left: 66.8vh;
-    top: 28vh;
-    font-family: 'Poppins';
-    font-size: 14px;
-}
-
-#buy-seller-telnr {
-    position: absolute;
-    left: 66.8vh;
-    top: 34.2vh;
-    font-family: 'Poppins';
-    font-size: 14px;
-}
-
-#buy-vehicle-plate {
-    position: absolute;
-    left: 66.8vh;
-    top: 40.5vh;
-    font-family: 'Poppins';
+.tablet .details {
+    grid-template-columns: 1fr;
 }

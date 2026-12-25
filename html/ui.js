@@ -2,6 +2,8 @@ var app = new Vue({
     el: "#app",
     data: {
         mode: "",
+        design: "paper",
+        labels: {},
         bizName: "",
         sellerName: "",
         bankAccount: "",
@@ -28,10 +30,10 @@ var app = new Vue({
                     fetch(`https://${GetParentResourceName()}/sellVehicle`, requestOptions);
                     this.close();
                 } else {
-                    this.errors.push("Price must be a numeric value only");
+                    this.errors.push(this.labels.priceNotNumber);
                 }
             } else {
-                this.errors.push("Sale price required")
+                this.errors.push(this.labels.priceRequired)
             }
         },
         buy() {
@@ -98,6 +100,8 @@ function setupForm(data) {
     }
 
     app.mode = data.action;
+    app.design = ["paper", "parchment", "tablet"].includes(data.design) ? data.design : "paper";
+    app.labels = data.labels;
 
     app.showTakeBackOption = data.showTakeBackOption;
 

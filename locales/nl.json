@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - Ja | [~r~8~w~] - Nee",
         "place_vehicle_for_sale": "[~g~E~w~] - Plaats voertuig te koop door eigenaar"
     },
+    "ui": {
+        "seller_name": "Naam van de verkoper",
+        "bank_account": "Bankrekeningnummer",
+        "phone_number": "Telefoonnummer",
+        "license_plate": "Kenteken van het voertuig",
+        "description_sell": "Voertuigomschrijving, maximaal 500 tekens",
+        "description_buy": "Voertuigomschrijving",
+        "description_placeholder": "Voer hier de omschrijving van je voertuig in",
+        "selling_price": "Verkoopprijs",
+        "price_placeholder": "Voer de voertuigprijs in",
+        "tax": "Belasting",
+        "dealer_cut": "Aandeel van Mosely",
+        "total_yield": "Totale opbrengst",
+        "vehicle_price": "Voertuigprijs",
+        "sell": "Verkopen",
+        "buy": "Kopen",
+        "take_back": "Terugnemen",
+        "price_required": "Verkoopprijs is verplicht",
+        "price_not_number": "De prijs mag alleen een getal zijn"
+    },
     "charinfo": {
         "firstname": "niet",
         "lastname": "bekend",

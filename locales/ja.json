@@ -37,6 +37,26 @@
         "yes_no": "[~g~7~w~] - はい | [~r~8~w~] - いいえ",
         "place_vehicle_for_sale": "[~g~E~w~] - 車両を個人出品する"
     },
+    "ui": {
+        "seller_name": "販売者名",
+        "bank_account": "銀行口座番号",
+        "phone_number": "電話番号",
+        "license_plate": "車両ナンバー",
+        "description_sell": "車両の説明（最大500文字）",
+        "description_buy": "車両の説明",
+        "description_placeholder": "車両の説明を入力してください",
+        "selling_price": "販売価格",
+        "price_placeholder": "車両価格を入力",
+        "tax": "税金",
+        "dealer_cut": "モーズリーの取り分",
+        "total_yield": "受取合計",
+        "vehicle_price": "車両価格",
+        "sell": "売る",
+        "buy": "購入する",
+        "take_back": "引き取る",
+        "price_required": "販売価格を入力してください",
+        "price_not_number": "価格は数値のみ入力してください"
+    },
     "charinfo": {
         "firstname": "不明",
         "lastname": "不明",
