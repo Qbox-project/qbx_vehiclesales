@@ -25,7 +25,8 @@ local function spawnOccasionsVehicles(vehicles)
                     mods = vehicles[i].mods
                 }
 
-                lib.setVehicleProperties(occasionVehicles[zone][i].car, json.decode(vehicles[i].mods))
+                local success, err = pcall(lib.setVehicleProperties, occasionVehicles[zone][i].car, json.decode(vehicles[i].mods))
+                if not success then lib.print.error(err) end
 
                 SetModelAsNoLongerNeeded(model)
                 SetVehicleOnGroundProperly(occasionVehicles[zone][i].car)
