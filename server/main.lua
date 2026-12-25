@@ -65,7 +65,8 @@ local function getVehicleToSell(source, citizenid)
         return
     end
 
-    local vehicleId = Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(qbx.getVehiclePlate(vehicle))
+    -- Clients can write this state too
+    local vehicleId = math.tointeger(Entity(vehicle).state.vehicleid) or exports.qbx_vehicles:GetVehicleIdByPlate(qbx.getVehiclePlate(vehicle))
     local owned = vehicleId and getOwnedVehicle('id', vehicleId, citizenid)
     if not owned then
         exports.qbx_core:Notify(source, locale('error.not_your_vehicle'), 'error', 3500)
