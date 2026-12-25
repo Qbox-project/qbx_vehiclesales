@@ -80,9 +80,11 @@ local function getVehicleToSell(source, citizenid)
     return vehicle, owned
 end
 
----@param vehicleData {plate: string, oid: string}
+---@param vehicleData any
 ---@return table? listing
 local function getListing(vehicleData)
+    if type(vehicleData) ~= 'table' or type(vehicleData.plate) ~= 'string' or type(vehicleData.oid) ~= 'string' then return end
+
     local listing = MySQL.single.await('SELECT ov.*, pv.citizenid AS owner, (SELECT COALESCE(vehicle, \'\') FROM player_vehicles WHERE plate = ? LIMIT 1) AS plateModel FROM occasion_vehicles ov LEFT JOIN player_vehicles pv ON pv.id = ov.vehicleId WHERE ov.plate = ? AND ov.occasionid = ?', {vehicleData.plate, vehicleData.plate, vehicleData.oid})
     if not listing or claimedListings[listing.id] then return end
     if not listing.owner then return listing end
@@ -162,7 +164,7 @@ lib.callback.register('qb-occasions:server:getSellerInformation', function(_, ci
 end)
 
 lib.callback.register('qb-vehiclesales:server:CheckModelName', function(_, plate)
-    if plate then
+    if type(plate) == 'string' then
         return MySQL.scalar.await('SELECT vehicle FROM player_vehicles WHERE plate = ?', {plate})
     end
 end)
