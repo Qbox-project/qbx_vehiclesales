@@ -170,7 +170,9 @@ lib.callback.register('qb-vehiclesales:server:CheckModelName', function(_, plate
     end
 end)
 
-lib.callback.register('qbx_vehiclesales:server:spawnVehicle', function(source, vehicle, coords, warp)
+lib.callback.register('qbx_vehiclesales:server:spawnVehicle', function(source, vehicle, coords)
+    if type(vehicle) ~= 'table' or type(coords) ~= 'vector3' and type(coords) ~= 'vector4' then return end
+
     local spawns = pendingSpawns[source]
     local vehicleId = spawns and spawns[vehicle.plate]
     if not vehicleId then return end
@@ -180,7 +182,7 @@ lib.callback.register('qbx_vehiclesales:server:spawnVehicle', function(source, v
     local playerVehicle = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)
     if not player or not playerVehicle or playerVehicle.citizenid ~= player.PlayerData.citizenid or playerVehicle.state ~= 0 then return end
 
-    local netId, veh = qbx.spawnVehicle({model = playerVehicle.modelName, spawnSource = coords, warp = warp, props = playerVehicle.props})
+    local netId, veh = qbx.spawnVehicle({model = playerVehicle.modelName, spawnSource = coords, props = playerVehicle.props})
     if not veh or veh == 0 then return end
 
     SetVehicleNumberPlateText(veh, vehicle.plate)
