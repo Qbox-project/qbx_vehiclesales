@@ -8,11 +8,16 @@ local occasionVehicles = {}
 local function spawnOccasionsVehicles(vehicles)
     if zone then
         local oSlot = config.zones[zone].vehicleSpots
-        if not occasionVehicles[zone] then occasionVehicles[zone] = {} end
+        occasionVehicles[zone] = {}
         if vehicles then
             for i = 1, #vehicles, 1 do
                 local model = joaat(vehicles[i].model)
-                lib.requestModel(model)
+                local loaded, loadError = pcall(lib.requestModel, model)
+                if not loaded then
+                    lib.print.error(loadError)
+                    goto continue
+                end
+
                 occasionVehicles[zone][i] = {
                     car = CreateVehicle(model, oSlot[i].x, oSlot[i].y, oSlot[i].z, false, false),
                     loc = vector3(oSlot[i].x, oSlot[i].y, oSlot[i].z),
@@ -48,6 +53,8 @@ local function spawnOccasionsVehicles(vehicles)
                         }
                     })
                 end
+
+                ::continue::
             end
         end
     end
